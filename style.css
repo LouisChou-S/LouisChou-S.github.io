@@ -131,18 +131,18 @@ nav {
 
 /* 獨立圖片容器與圓角樣式 */
 .card-img-container {
-    : 100%;
+    flex: 0 0 220px;
+    width: 220px;
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background: #ffffff;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
 }
 .card-img-container img {
-    : 100%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.4s ease;
 }
 
@@ -236,12 +236,12 @@ nav {
 .section-title h2 { color: #0f172a; font-size: 1.8rem; margin-bottom: 8px; }
 .section-title p { color: var(--text-sub); margin: 0; font-size: 1rem; }
 
-/* 解決方案網格 Grid：強制固定一列 3 個 */
+/* 解決方案網格 Grid：一列一個項目（橫向卡片排版） */
 .solutions-grid { 
     display: grid; 
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 28px; 
-    max-width: 1600px; 
+    grid-template-columns: 1fr; 
+    gap: 24px; 
+    max-width: 1050px; 
     margin: 0 auto 50px; 
     padding: 0 20px; 
 }
@@ -252,18 +252,22 @@ nav {
     background: var(--card-bg); 
     text-decoration: none; 
     color: var(--text-main); 
-    display: block;
+    display: flex;
+    align-items: stretch;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02); 
     transition: all 0.3s ease;
     overflow: hidden;
 }
 .grid-card-body {
-    padding: 24px;
+    flex: 1;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
-.grid-card h3 { color: var(--primary-blue); margin: 0 0 10px 0; font-size: 1.25rem; }
+.grid-card h3 { color: var(--primary-blue); margin: 0 0 12px 0; font-size: 1.4rem; }
 .grid-card p { 
-    margin: 0; color: var(--text-sub); line-height: 1.6; font-size: 0.95rem;
-    min-height: calc(1.6em * 3); 
+    margin: 0; color: var(--text-sub); line-height: 1.75; font-size: 1.02rem;
     text-align: left;
 }
 .grid-card:hover {
@@ -322,6 +326,12 @@ h1 { color: #0f172a; font-size: 2.4rem; font-weight: 700; text-align: center; ma
 .content ul { padding-left: 20px; margin-bottom: 0; }
 .content li { margin-bottom: 12px; }
 .content strong { color: var(--primary-blue); }
+
+/* 子網頁返回首頁按鈕容器：置中並與上方內容保持適當間距 */
+.back-btn-container {
+    text-align: center;
+    margin-top: 40px;
+}
 
 /* Footer 聯絡專區：整體置中並排設計 */
 footer { 
@@ -515,6 +525,18 @@ footer {
         grid-template-columns: 1fr !important; 
         gap: 20px;
         padding: 0 15px;
+    }
+    .grid-card {
+        flex-direction: column;
+    }
+    .card-img-container {
+        flex: none;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .grid-card-body {
+        padding: 20px;
     }
     .grid-card-body p {
         min-height: auto; 
