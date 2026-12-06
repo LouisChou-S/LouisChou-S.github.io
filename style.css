@@ -131,8 +131,8 @@ nav {
 
 /* 獨立圖片容器與圓角樣式 */
 .card-img-container {
-    flex: 0 0 220px;
-    width: 220px;
+    flex: 0 0 260px;
+    width: 260px;
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background: #ffffff;
@@ -236,14 +236,15 @@ nav {
 .section-title h2 { color: #0f172a; font-size: 1.8rem; margin-bottom: 8px; }
 .section-title p { color: var(--text-sub); margin: 0; font-size: 1rem; }
 
-/* 解決方案網格 Grid：一列一個項目（橫向卡片排版） */
+/* 解決方案網格 Grid：一列一個項目（橫向卡片排版，與全站寬度一致） */
 .solutions-grid { 
     display: grid; 
     grid-template-columns: 1fr; 
     gap: 24px; 
-    max-width: 1050px; 
+    max-width: 1600px; 
     margin: 0 auto 50px; 
     padding: 0 20px; 
+    box-sizing: border-box;
 }
 .grid-card { 
     border: 1px solid var(--border-color); 
@@ -260,14 +261,14 @@ nav {
 }
 .grid-card-body {
     flex: 1;
-    padding: 28px 32px;
+    padding: 32px 44px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
-.grid-card h3 { color: var(--primary-blue); margin: 0 0 12px 0; font-size: 1.4rem; }
+.grid-card h3 { color: var(--primary-blue); margin: 0 0 16px 0; font-size: 1.85rem; font-weight: 700; line-height: 1.35; }
 .grid-card p { 
-    margin: 0; color: var(--text-sub); line-height: 1.75; font-size: 1.02rem;
+    margin: 0; color: var(--text-sub); line-height: 1.85; font-size: 1.3rem;
     text-align: left;
 }
 .grid-card:hover {
@@ -450,6 +451,24 @@ footer {
 }
 #toast.show { visibility: visible; opacity: 1; }
 
+@media (max-width: 1024px) {
+    .card-img-container {
+        flex: 0 0 210px;
+        width: 210px;
+    }
+    .grid-card-body {
+        padding: 24px 30px;
+    }
+    .grid-card h3 {
+        font-size: 1.55rem;
+        margin-bottom: 12px;
+    }
+    .grid-card p {
+        font-size: 1.15rem;
+        line-height: 1.75;
+    }
+}
+
 /* --- RWD 響應式手機與平板適應 (完整整合版) --- */
 @media (max-width: 768px) {
     nav {
@@ -538,7 +557,13 @@ footer {
     .grid-card-body {
         padding: 20px;
     }
+    .grid-card h3 {
+        font-size: 1.45rem;
+        margin-bottom: 10px;
+    }
     .grid-card-body p {
+        font-size: 1.08rem;
+        line-height: 1.75;
         min-height: auto; 
     }
 
