@@ -98,7 +98,7 @@ nav {
 /* 下拉選單內容 */
 .dropdown-content {
     display: none; position: absolute; top: 100%; left: 0;
-    background-color: #ffffff; min-: 240px;
+    background-color: #ffffff; min-width: 240px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     border: 1px solid var(--border-color); border-radius: 8px;
     padding: 8px 0; z-index: 1001;
@@ -118,11 +118,12 @@ nav {
     cursor: pointer;
     flex-direction: column;
     justify-content: space-between;
-    : 28px;
+    width: 28px;
     height: 21px;
+    flex-shrink: 0;
 }
 .menu-toggle .bar {
-    : 100%;
+    width: 100%;
     height: 3px;
     background-color: var(--text-main);
     border-radius: 3px;
@@ -149,7 +150,7 @@ nav {
 /* --- 滿版寬幅 Banner 樣式（等比例完整顯示，不裁切任何文字） --- */
 .carousel-banner {
     margin-top: 75px;
-    : 100%;
+    width: 100%;
     max-width: 1600px; /* 與網站內容區齊寬，若想全螢幕滿版可刪除此行 */
     margin-left: auto;
     margin-right: auto;
@@ -165,7 +166,9 @@ nav {
 }
 
 .carousel-track-static {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
 }
@@ -282,15 +285,15 @@ nav {
 
 /* iFIX FMCS 系統架構圖區塊 */
 .arch-section {
-    max-width: 1600px; margin: 0 auto 60px auto; padding: 0 20px;
+    max-width: 1600px; margin: 0 auto 60px auto; padding: 0 20px; box-sizing: border-box;
 }
 .arch-diagram-wrapper {
     background: #ffffff; border: 1px solid var(--border-color); border-radius: 16px;
-    padding: 35px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); text-align: center;
+    padding: 35px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); text-align: center; box-sizing: border-box;
 }
 .custom-arch-img { max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 20px; }
 .arch-tier {
-    border: 1px dashed #94a3b8; border-radius: 12px; padding: 20px; background: #f8fafc;
+    border: 1px dashed #94a3b8; border-radius: 12px; padding: 20px; background: #f8fafc; box-sizing: border-box;
 }
 .highlight-tier {
     border: 2px solid var(--primary-blue); background: #f0f7ff;
@@ -304,7 +307,7 @@ nav {
 .arch-node {
     background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px;
     padding: 14px 20px; font-weight: 600; color: var(--text-main);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02); flex: 1; min-width: 200px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); flex: 1; min-width: 200px; box-sizing: border-box;
 }
 .core-node, .db-node {
     display: flex; flex-direction: column; gap: 6px; padding: 18px;
@@ -376,6 +379,7 @@ footer {
     transition: all 0.3s; 
     white-space: nowrap;
     font-size: 0.95rem;
+    box-sizing: border-box;
 }
 
 .contact-box:hover, .back-btn:hover { 
@@ -471,10 +475,23 @@ footer {
 
 /* --- RWD 響應式手機與平板適應 (完整整合版) --- */
 @media (max-width: 768px) {
+    .site-container {
+        padding: 0 12px;
+    }
+
     nav {
-        padding: 0 20px;
+        padding: 0 16px;
         height: 75px;
         justify-content: space-between;
+    }
+
+    .nav-brand {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .nav-company-name {
+        font-size: 0.95rem;
     }
     
     .menu-toggle {
@@ -525,25 +542,26 @@ footer {
         min-width: 100%;
     }
 
-    /* 寬幅 Banner 在手機版上的縮放適應 (取代原本的小尺寸) */
+    /* 寬幅 Banner 在手機版維持 21:9 等比例完整顯示，不超出螢幕寬度 */
     .carousel-banner { 
-        height: 260px; /* 手機版 Banner 高度 */
+        width: 100%;
+        height: auto;
     }
     .carousel-track-static { 
-        width: 92%; 
-        height: 220px; 
+        width: 100%; 
+        height: 100%; 
     }
     .carousel-arrow {
-        font-size: 2.2rem;
-        padding: 10px;
+        font-size: 1.8rem;
+        padding: 8px;
     }
-    .carousel-arrow-left { left: 5px; }
-    .carousel-arrow-right { right: 5px; }
+    .carousel-arrow-left { left: 4px; }
+    .carousel-arrow-right { right: 4px; }
 
     .solutions-grid { 
         grid-template-columns: 1fr !important; 
         gap: 20px;
-        padding: 0 15px;
+        padding: 0 4px;
     }
     .grid-card {
         flex-direction: column;
@@ -567,6 +585,21 @@ footer {
         min-height: auto; 
     }
 
+    .arch-section {
+        padding: 0 4px;
+    }
+    .arch-diagram-wrapper {
+        padding: 16px;
+    }
+    .arch-tier {
+        padding: 14px;
+    }
+    .arch-node {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 14px;
+    }
+
     .footer-container { 
         flex-direction: column; 
         gap: 25px; 
@@ -576,8 +609,12 @@ footer {
         width: 100%; 
     }
     .contact-box {
-        width: 90%;
+        width: 100%;
+        max-width: 340px;
         text-align: center;
+        white-space: normal;
+        word-break: break-word;
+        padding: 12px 16px;
     }
 
     #backToTop { 
