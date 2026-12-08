@@ -650,3 +650,130 @@ footer {
         border-radius: 8px;
     }
 }
+
+/* --- 電腦瀏覽器最大化寬螢幕觀看：index.html 小於 1.1rem 文字放大至 1.5rem，同 DIV 文字跟著放大 --- */
+@media (min-width: 1200px) {
+    body.home-page nav {
+        height: 86px;
+    }
+
+    body.home-page .carousel-banner {
+        margin-top: 86px;
+    }
+
+    /* 導覽列 .nav-inner：.nav-logo-icon (1rem -> 1.5rem) 與 .dropdown-content a (1.05rem -> 1.5rem)，同 DIV 文字依比例放大 */
+    body.home-page .nav-logo-icon {
+        font-size: 1.5rem;
+        height: 48px;
+        padding: 0 14px;
+    }
+
+    body.home-page .nav-company-name {
+        font-size: 1.725rem;
+        white-space: nowrap;
+    }
+
+    body.home-page .nav-menu {
+        gap: 24px;
+    }
+
+    body.home-page .nav-menu a {
+        font-size: 1.8rem;
+        white-space: nowrap;
+    }
+
+    body.home-page .dropdown-content {
+        min-width: 380px;
+    }
+
+    body.home-page .dropdown-content a {
+        font-size: 1.5rem;
+        padding: 12px 22px;
+        white-space: nowrap;
+    }
+
+    /* 區塊標題 .section-title：p (1rem -> 1.5rem)，同 DIV 的 h2 (1.8rem -> 2.7rem) 依比例放大 */
+    body.home-page .section-title h2 {
+        font-size: 2.7rem;
+        margin-bottom: 12px;
+    }
+
+    body.home-page .section-title p {
+        font-size: 1.5rem;
+    }
+
+    /* 系統架構圖 .arch-diagram-wrapper / .arch-tier / .arch-node */
+    body.home-page .tier-label {
+        font-size: 1.5rem;
+    }
+
+    body.home-page .arch-node {
+        font-size: 1.5rem;
+        padding: 18px 22px;
+    }
+
+    /* .core-node / .db-node：span (0.88rem -> 1.5rem)，同 DIV 的 strong (1.1rem -> 1.875rem) 依比例放大 */
+    body.home-page .core-node,
+    body.home-page .db-node {
+        gap: 10px;
+        padding: 22px 24px;
+    }
+
+    body.home-page .core-node strong,
+    body.home-page .db-node strong {
+        font-size: 1.875rem;
+    }
+
+    body.home-page .core-node span,
+    body.home-page .db-node span {
+        font-size: 1.5rem;
+    }
+
+    body.home-page .arch-arrow {
+        font-size: 1.5rem;
+    }
+
+    /* 頁尾聯絡資訊 .footer-container */
+    body.home-page .footer-container {
+        max-width: 1200px;
+    }
+
+    body.home-page .contact-box {
+        font-size: 1.5rem;
+        padding: 14px 28px;
+    }
+
+    body.home-page .line-qr-section {
+        gap: 10px;
+        padding: 16px 24px;
+    }
+
+    body.home-page .line-qr-section p {
+        font-size: 1.5rem;
+    }
+
+    /* 複製成功提示框 #toast (預設 1rem -> 1.5rem) */
+    body.home-page #toast {
+        font-size: 1.5rem;
+    }
+
+    /* 子網頁 (alarm / recipe / fmcs / report / maintenance)：小於 1.1rem 文字放大至 1.5rem */
+    body.sub-page .content {
+        font-size: 1.5rem;
+        max-width: 1100px;
+        padding: 48px;
+    }
+
+    body.sub-page .content ul {
+        padding-left: 28px;
+    }
+
+    body.sub-page .content li {
+        margin-bottom: 16px;
+    }
+
+    body.sub-page .back-btn {
+        font-size: 1.5rem;
+        padding: 14px 32px;
+    }
+}
