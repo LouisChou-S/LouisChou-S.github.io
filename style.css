@@ -692,6 +692,17 @@ footer {
         white-space: nowrap;
     }
 
+    /* 公司核心能力介紹 .hero：p (1.1rem -> 1.5rem)，同 DIV 的 h1 (2.3rem -> 3.15rem) 依比例放大 */
+    body.home-page .hero h1 {
+        font-size: 3.15rem;
+        margin-bottom: 20px;
+    }
+
+    body.home-page .hero p {
+        font-size: 1.5rem;
+        max-width: 1160px;
+    }
+
     /* 區塊標題 .section-title：p (1rem -> 1.5rem)，同 DIV 的 h2 (1.8rem -> 2.7rem) 依比例放大 */
     body.home-page .section-title h2 {
         font-size: 2.7rem;
