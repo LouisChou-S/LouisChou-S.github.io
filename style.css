@@ -322,9 +322,20 @@ nav {
 /* 子網頁獨立標題與內容容器 */
 h1 { color: #0f172a; font-size: 2.4rem; font-weight: 700; text-align: center; margin-top: 110px; margin-bottom: 20px; }
 .content { 
-    max-width: 800px; margin: 30px auto 0 auto; text-align: left; line-height: 1.8; 
+    max-width: 900px; margin: 30px auto 0 auto; text-align: left; line-height: 1.8; 
     font-size: 1.05rem; background: var(--card-bg); padding: 40px; border-radius: 12px; 
     border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02); color: var(--text-sub);
+    box-sizing: border-box;
+}
+.module-feature-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #eaf3fb;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.08);
 }
 .content p { margin-top: 0; }
 .content ul { padding-left: 20px; margin-bottom: 0; }
@@ -623,5 +634,19 @@ footer {
         width: 42px; 
         height: 42px; 
         font-size: 1.1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-top: 40px;
+        padding: 0 16px;
+    }
+    .content {
+        margin: 20px 12px 0 12px;
+        padding: 20px;
+    }
+    .module-feature-img {
+        margin-bottom: 20px;
+        border-radius: 8px;
     }
 }
