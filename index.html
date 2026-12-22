@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="IFIX, 圖控軟體, 圖控系統, SCADA, FMCS系統, 智慧建築監控, 配方管理, 預防保養, 資料介接, GSM簡訊告警">
-    <meta name="description" content="專業 SCADA 與 iFIX 圖控系統整合服務。提供 FMCS 廠務監控、智慧建築、設備參數管理、預防保養與 GSM 行動告警等全方位解決方案。">
-    <title>圖控系統整合專家 | 智慧廠務與建築監控解決方案</title>
+    <meta name="keywords" content="Minen, IFIX, 圖控軟體, 圖控系統, SCADA, FMCS系統, 智慧建築監控, 配方管理, 預防保養, 資料介接, GSM簡訊告警, SCADA外包, iFIX系統整合">
+    <meta name="description" content="Minen 專業 SCADA 與 iFIX 圖控系統整合服務。提供 FMCS 廠務監控、智慧建築、設備參數管理、預防保養、GSM 行動告警與高績效 HMI 畫面優化，支援機電工程與 SI 專案委外整合。">
+    <title>Minen | 圖控系統整合專家・智慧廠務與建築監控解決方案</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- 引入共用 CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,12 +17,17 @@
     <nav>
         <div class="nav-inner">
             <a href="index.html" class="nav-brand">
-                <div class="nav-logo-icon">Minen</div>
-                <span class="nav-company-name">SCADA & iFIX 系統整合專家</span>
+                <div class="nav-logo-icon">
+                    <svg class="brand-pulse-svg" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4l3-8 4 14 3-6h4" />
+                    </svg>
+                    <span>Minen</span>
+                </div>
+                <span class="nav-company-name">SCADA &amp; iFIX 系統整合專家</span>
             </a>
-            
+
             <!-- 手機版三條橫線漢堡按鈕 -->
-            <div class="menu-toggle" id="mobile-menu">
+            <div class="menu-toggle" id="mobile-menu" aria-label="開啟導覽選單" role="button" tabindex="0">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -36,121 +44,411 @@
                         <a href="Function/report.html">異質系統資料介接與報表</a>
                     </div>
                 </li>
+                <li><a href="#demo">互動 Demo</a></li>
+                <li><a href="#compare">畫面優化</a></li>
                 <li><a href="#arch-section">系統架構</a></li>
-                <li><a href="service-flow.html">服務流程</a></li>
-                <li><a href="about.html">關於我們</a></li>
+                <li><a href="#why-minen">合作優勢</a></li>
+                <li><a href="#process">服務流程</a></li>
+                <li class="nav-cta-item"><a href="#contact" class="nav-cta-btn">專案諮詢與報價</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- 用 site-container 包覆主體內容，讓左右兩側產生舒適的留白 -->
     <div class="site-container">
-        <!-- 導覽列下方的固定式輪播 Banner (支援 5 秒自動切換與左右半透明箭頭) -->
+
+        <!-- Hero 主視覺區塊：價值主張 + 即時冰水機房模擬示意看板 -->
+        <section class="hero-split" id="top-hero">
+            <div class="hero-copy">
+                <div class="hero-badge">
+                    <span class="status-pulse-dot"></span>
+                    智慧廠務・智慧建築・機電工程與 SI 外包整合夥伴
+                </div>
+                <h1>全方位 <span class="text-accent">SCADA &amp; iFIX</span><br>系統整合與數據視覺化專家</h1>
+                <p class="hero-desc">
+                    專注於透過工業級<strong>圖控軟體 (iFIX / SCADA)</strong> 收集底層設備資訊，將龐雜數據轉化為直覺的<strong>高績效監控看板</strong>。從廠務監控 (FMCS)、設備參數上下傳、預防保養到異質資料介接，由資深工程師直接對接執行，協助您加速現場試車與交機驗收。
+                </p>
+                <div class="hero-actions">
+                    <a href="#demo" class="btn-primary">體驗冰水機房互動 Demo</a>
+                    <a href="#contact" class="btn-secondary">索取點位評估與報價</a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="hero-metric-item">
+                        <div class="metric-value font-mono-tech">iFIX / SCADA</div>
+                        <div class="metric-label">高可靠度圖控核心</div>
+                    </div>
+                    <div class="hero-metric-item">
+                        <div class="metric-value font-mono-tech">OT ↔ IT</div>
+                        <div class="metric-label">OPC UA / MES / ERP</div>
+                    </div>
+                    <div class="hero-metric-item">
+                        <div class="metric-value font-mono-tech">100% 交付</div>
+                        <div class="metric-label">點位表與備份手冊</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero 右側：即時 SCADA 冰水系統模擬看板 -->
+            <div class="hero-schematic-card" aria-label="FMCS 冰水主機監控模擬預覽">
+                <div class="scada-header">
+                    <div class="scada-title-group">
+                        <span class="scada-online-dot"></span>
+                        <span class="font-mono-tech scada-title">FMCS_CHILLER_OVERVIEW // ONLINE</span>
+                    </div>
+                    <span class="font-mono-tech scada-live-tag">LIVE SIMULATION</span>
+                </div>
+
+                <div class="scada-kpi-row">
+                    <div class="scada-kpi-box">
+                        <div class="scada-kpi-label">總冷卻負載</div>
+                        <div class="scada-kpi-val font-mono-tech text-sky">428.5 <span>RT</span></div>
+                    </div>
+                    <div class="scada-kpi-box">
+                        <div class="scada-kpi-label">系統能效 COP</div>
+                        <div class="scada-kpi-val font-mono-tech text-emerald">5.62</div>
+                    </div>
+                    <div class="scada-kpi-box">
+                        <div class="scada-kpi-label">行動告警狀態</div>
+                        <div class="scada-kpi-val font-mono-tech text-amber">1 <span>GSM/LINE</span></div>
+                    </div>
+                </div>
+
+                <div class="scada-svg-stage">
+                    <svg viewBox="0 0 500 180" class="scada-schematic-svg" role="img" aria-label="冰水主機 CH-01 與 CH-02 管路流向示意圖">
+                        <path d="M 60 65 L 440 65" stroke="#1e293b" stroke-width="10" fill="none" />
+                        <path d="M 60 65 L 440 65" stroke="#38bdf8" stroke-width="3" fill="none" class="pipe-flow" />
+                        <path d="M 60 125 L 440 125" stroke="#1e293b" stroke-width="10" fill="none" />
+                        <path d="M 60 125 L 440 125" stroke="#0ea5e9" stroke-width="3" fill="none" class="pipe-flow" />
+
+                        <rect x="90" y="42" width="115" height="106" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                        <text x="147.5" y="75" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">CH-01</text>
+                        <text x="147.5" y="97" text-anchor="middle" fill="#34d399" font-size="11" font-family="JetBrains Mono, monospace">RUN 82%</text>
+                        <text x="147.5" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">7.2°C / 12.1°C</text>
+
+                        <rect x="290" y="42" width="115" height="106" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+                        <text x="347.5" y="75" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="bold">CH-02</text>
+                        <text x="347.5" y="97" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace">WARN: DP HIGH</text>
+                        <text x="347.5" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">8.4°C / 13.0°C</text>
+
+                        <text x="30" y="69" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="JetBrains Mono, monospace">CHWS</text>
+                        <text x="30" y="129" text-anchor="middle" fill="#0ea5e9" font-size="10" font-family="JetBrains Mono, monospace">CHWR</text>
+                        <text x="468" y="69" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="JetBrains Mono, monospace">TO AHU</text>
+                        <text x="468" y="129" text-anchor="middle" fill="#0ea5e9" font-size="10" font-family="JetBrains Mono, monospace">RETURN</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 固定式輪播 Banner (支援自動切換、左右箭頭與分頁指示點) -->
         <div class="carousel-banner" id="carouselBanner">
-            <!-- 左右半透明切換箭頭 -->
-            <div class="carousel-arrow carousel-arrow-left" onclick="changeSlide(-1)">⟨</div>
-            <div class="carousel-arrow carousel-arrow-right" onclick="changeSlide(1)">⟩</div>
-            
-            <!-- 5 張輪播投影片 (預設第一張顯示 .active) -->
+            <div class="carousel-arrow carousel-arrow-left" onclick="changeSlide(-1)" aria-label="上一張投影片">⟨</div>
+            <div class="carousel-arrow carousel-arrow-right" onclick="changeSlide(1)" aria-label="下一張投影片">⟩</div>
+
             <div class="carousel-track-static">
-                <a href="Function/fmcs.html" class="carousel-slide active"><img src="solution-fmcs.jpg" alt="廠務與智慧建築"></a>
-                <a href="Function/recipe.html" class="carousel-slide"><img src="solution-recipe.jpg" alt="設備參數"></a>
-                <a href="Function/alarm.html" class="carousel-slide"><img src="solution-alarm.jpg" alt="GSM告警"></a>
-                <a href="Function/maintenance.html" class="carousel-slide"><img src="solution-pm.jpg" alt="預防保養"></a>
-                <a href="Function/report.html" class="carousel-slide"><img src="solution-data.jpg" alt="資料介接"></a>
+                <a href="Function/fmcs.html" class="carousel-slide active"><img src="solution-fmcs.jpg" alt="廠務與智慧建築監控系統"></a>
+                <a href="Function/recipe.html" class="carousel-slide"><img src="solution-recipe.jpg" alt="設備參數上傳與下載管理"></a>
+                <a href="Function/alarm.html" class="carousel-slide"><img src="solution-alarm.jpg" alt="GSM 簡訊與行動告警系統"></a>
+                <a href="Function/maintenance.html" class="carousel-slide"><img src="solution-pm.jpg" alt="設備預防保養管理系統"></a>
+                <a href="Function/report.html" class="carousel-slide"><img src="solution-data.jpg" alt="異質資料介接與自動化報表"></a>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots" aria-label="輪播投影片切換">
+                <button type="button" class="carousel-dot active" onclick="goToSlide(0)" aria-label="切換至第 1 張"></button>
+                <button type="button" class="carousel-dot" onclick="goToSlide(1)" aria-label="切換至第 2 張"></button>
+                <button type="button" class="carousel-dot" onclick="goToSlide(2)" aria-label="切換至第 3 張"></button>
+                <button type="button" class="carousel-dot" onclick="goToSlide(3)" aria-label="切換至第 4 張"></button>
+                <button type="button" class="carousel-dot" onclick="goToSlide(4)" aria-label="切換至第 5 張"></button>
             </div>
         </div>
-        <!-- 公司核心能力介紹 -->
-        <div class="hero">
-            <h1>全方位 SCADA 系統整合與數據視覺化專家</h1>
-            <p>我們專注於透過先進的<strong>圖控軟體 (iFIX / SCADA)</strong> 收集底層設備資訊，將龐雜的工業數據轉化為直覺的<strong>視覺化看板</strong>。協助企業即時追蹤設備警報，從廠務監控、設備參數管理、預防保養到異質資料介接，打造最可靠的智慧工廠與智慧建築中樞。</p>
-        </div>
 
-        <!-- 五大核心功能模組網格 -->
-        <div class="section-title">
-            <h2>五大核心功能模組</h2>
-            <p>點擊下方各功能模組，深入了解我們的技術解決方案</p>
-        </div>
+        <!-- 五大核心功能模組 -->
+        <section class="page-section" id="solutionsGrid">
+            <div class="section-title">
+                <span class="section-eyebrow">CORE SOLUTIONS</span>
+                <h2>五大核心功能模組</h2>
+                <p>從底層設備連線到上層管理報表，提供模組化、可擴充的工業級軟體整合方案（點擊卡片查看技術詳情）</p>
+            </div>
 
-        <div class="solutions-grid" id="solutionsGrid">
-            <a href="Function/fmcs.html" class="grid-card">
-                <div class="card-img-container"><img src="solution-fmcs-square.png" alt="廠務系統整合"></div>
-                <div class="grid-card-body">
-                    <h3>廠務系統整合與智慧建築監控</h3>
-                    <p>無縫整合空調、機電、水氣化與照明等廠務及大樓設備。透過集中式圖控介面即時監控運轉狀態，實現跨系統連動控制與高可用性管理。</p>
+            <div class="solutions-grid">
+                <a href="Function/fmcs.html" class="grid-card">
+                    <div class="card-img-container"><img src="solution-fmcs-square.png" alt="廠務系統整合"></div>
+                    <div class="grid-card-body">
+                        <div class="card-title-row">
+                            <span class="module-icon-badge badge-sky">🏢</span>
+                            <h3>廠務與智慧建築監控 (FMCS)</h3>
+                        </div>
+                        <p>無縫整合空調冰水、機電電力、水氣化與照明等廠務及大樓設備。透過集中式圖控介面即時監控運轉狀態，實現跨系統連動控制與高可用性管理。</p>
+                        <div class="card-footer-meta">
+                            <span class="role-tag role-sky">適用：機電工程行・水電空調商・廠務中心</span>
+                            <span class="card-more-link">查看模組介紹 →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="Function/recipe.html" class="grid-card">
+                    <div class="card-img-container"><img src="solution-recipe-square.png" alt="設備參數管理"></div>
+                    <div class="grid-card-body">
+                        <div class="card-title-row">
+                            <span class="module-icon-badge badge-indigo">⚙️</span>
+                            <h3>設備參數上傳與下載管理</h3>
+                        </div>
+                        <p>解決產線頻繁換線痛點，提供集中化的配方與參數管理平台。支援一鍵將標準參數安全下載至機台 PLC，並可隨時上傳備份現場設備參數，防呆防錯。</p>
+                        <div class="card-footer-meta">
+                            <span class="role-tag role-indigo">適用：OEM 設備商・製造業產線</span>
+                            <span class="card-more-link">查看模組介紹 →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="Function/alarm.html" class="grid-card">
+                    <div class="card-img-container"><img src="solution-alarm-square.png" alt="GSM簡訊告警"></div>
+                    <div class="grid-card-body">
+                        <div class="card-title-row">
+                            <span class="module-icon-badge badge-amber">📱</span>
+                            <h3>警報分析、GSM 簡訊與行動告警</h3>
+                        </div>
+                        <p>提供多維度歷史警報狀況分析，找出異常瓶頸。當關鍵設備發生異常時，系統即時觸發 GSM 簡訊告警、LINE 或 Email 行動推播，確保人員第一時間搶修。</p>
+                        <div class="card-footer-meta">
+                            <span class="role-tag role-amber">適用：24 小時無人值守機房・跨廠區維運</span>
+                            <span class="card-more-link">查看模組介紹 →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="Function/maintenance.html" class="grid-card">
+                    <div class="card-img-container"><img src="solution-pm-square.png" alt="預防保養管理"></div>
+                    <div class="grid-card-body">
+                        <div class="card-title-row">
+                            <span class="module-icon-badge badge-emerald">🛠️</span>
+                            <h3>設備預防保養管理 (PM)</h3>
+                        </div>
+                        <p>告別傳統紙本紀錄，系統自動累計設備運轉時數與動作次數。達到保養週期時主動發出預警通知，協助廠務人員落實預防保養，大幅降低無預警停機風險。</p>
+                        <div class="card-footer-meta">
+                            <span class="role-tag role-emerald">適用：工廠維運團隊・商辦物業管理</span>
+                            <span class="card-more-link">查看模組介紹 →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="Function/report.html" class="grid-card">
+                    <div class="card-img-container"><img src="solution-data-square.png" alt="異質資料介接"></div>
+                    <div class="grid-card-body">
+                        <div class="card-title-row">
+                            <span class="module-icon-badge badge-cyan">📊</span>
+                            <h3>異質資料介接與自動化報表</h3>
+                        </div>
+                        <p>具備強大的通訊與軟體資料介接能力，無縫打通底層 OT 設備與上層 IT 系統（MES / ERP），並定時自動生成符合稽核需求的 Excel / PDF 報表。</p>
+                        <div class="card-footer-meta card-footer-protocols">
+                            <div class="protocol-pills font-mono-tech">
+                                <span>OPC UA</span>
+                                <span>Modbus TCP/RTU</span>
+                                <span>BACnet</span>
+                                <span>RESTful API</span>
+                                <span>SQL / Historian</span>
+                                <span>MES / ERP 串接</span>
+                            </div>
+                            <span class="card-more-link">查看模組介紹 →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 互動式 SCADA Demo 展示區 -->
+        <section class="page-section demo-section" id="demo">
+            <div class="demo-header-row">
+                <div class="section-title section-title-left">
+                    <span class="section-eyebrow">INTERACTIVE DEMO</span>
+                    <h2>去識別化模擬展示：冰水主機房監控</h2>
+                    <p>實際點擊右側按鈕，體驗設備啟停切換、高壓警報觸發（連動 GSM / LINE 行動告警提示）與警報復歸流程</p>
                 </div>
-            </a>
-
-            <a href="Function/recipe.html" class="grid-card">
-                <div class="card-img-container"><img src="solution-recipe-square.png" alt="設備參數管理"></div>
-                <div class="grid-card-body">
-                    <h3>設備參數上傳與下載管理</h3>
-                    <p>解決產線頻繁換線痛點，提供集中化的配方與參數管理平台。支援一鍵將標準參數安全下載至機台 PLC，並可隨時上傳備份現場設備參數，防呆防錯。</p>
+                <div class="demo-controls">
+                    <button type="button" id="btnTogglePump" class="demo-btn demo-btn-neutral">切換 CH-01 運轉 / 停止</button>
+                    <button type="button" id="btnTriggerAlarm" class="demo-btn demo-btn-warn">模擬高壓警報</button>
+                    <button type="button" id="btnResetAlarm" class="demo-btn demo-btn-ok">警報復歸 (ACK)</button>
                 </div>
-            </a>
+            </div>
 
-            <a href="Function/alarm.html" class="grid-card">
-                <div class="card-img-container"><img src="solution-alarm-square.png" alt="GSM簡訊告警"></div>
-                <div class="grid-card-body">
-                    <h3>警報分析、GSM 簡訊與行動告警</h3>
-                    <p>提供多維度歷史警報狀況分析，找出異常瓶頸。當關鍵設備發生異常時，系統即時觸發 GSM 簡訊告警、LINE 或 Email 行動推播，確保人員第一時間搶修。</p>
-                </div>
-            </a>
+            <div class="scada-console">
+                <div class="scada-console-grid">
+                    <!-- 左側遙測與警報欄 -->
+                    <div class="console-sidebar">
+                        <div class="console-panel">
+                            <div class="console-panel-top">
+                                <span>冰水出水溫度 (CHWS)</span>
+                                <span class="font-mono-tech text-sky">SP: 7.0°C</span>
+                            </div>
+                            <div id="valTempOut" class="console-big-val font-mono-tech">7.2 <span class="console-unit">°C</span></div>
+                        </div>
 
-            <a href="Function/maintenance.html" class="grid-card">
-                <div class="card-img-container"><img src="solution-pm-square.png" alt="預防保養管理"></div>
-                <div class="grid-card-body">
-                    <h3>設備預防保養管理 (PM)</h3>
-                    <p>告別傳統紙本紀錄，系統自動累計設備運轉時數與動作次數。達到保養週期時主動發出預警通知，協助廠務人員落實預防保養，大幅降低無預警停機風險。</p>
-                </div>
-            </a>
+                        <div class="console-panel">
+                            <div class="console-panel-top">
+                                <span>累積運轉時數 (PM 保養計時)</span>
+                                <span class="font-mono-tech text-emerald">週期: 2,000 hr</span>
+                            </div>
+                            <div class="console-med-val font-mono-tech">1,428 <span class="console-unit">hrs (正常)</span></div>
+                            <div class="pm-progress-track" aria-hidden="true">
+                                <div class="pm-progress-bar" style="width: 71.4%;"></div>
+                            </div>
+                        </div>
 
-            <a href="Function/report.html" class="grid-card">
-                <div class="card-img-container"><img src="solution-data-square.png" alt="異質資料介接"></div>
-                <div class="grid-card-body">
-                    <h3>異質資料介接與自動化報表</h3>
-                    <p>具備強大的通訊與軟體資料介接能力（OPC、Modbus、BACnet、SQL、RESTful API），打通 OT 設備與上層 IT 系統（MES/ERP），並定時自動生成稽核報表。</p>
+                        <div class="console-panel">
+                            <div class="console-panel-label">即時警報與推播紀錄 (Alarm &amp; GSM/LINE)</div>
+                            <div id="alarmBox" class="alarm-log-box alarm-ok font-mono-tech">
+                                [OK] 目前無未確認之異常警報
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側主機即時監控面板 -->
+                    <div class="console-main">
+                        <div class="console-main-header">
+                            <div>
+                                <h3>CH-01 離心式冰水主機</h3>
+                                <span class="font-mono-tech console-protocol">iFIX IGS // Modbus TCP · Poll 500ms</span>
+                            </div>
+                            <span id="statusBadge" class="status-pill status-running font-mono-tech">
+                                <span class="pill-dot"></span> RUNNING
+                            </span>
+                        </div>
+
+                        <div class="console-metrics-grid">
+                            <div class="console-metric-tile">
+                                <div class="tile-label">壓縮機負載</div>
+                                <div id="valLoad" class="tile-val font-mono-tech text-sky">82%</div>
+                            </div>
+                            <div class="console-metric-tile">
+                                <div class="tile-label">運轉電流</div>
+                                <div id="valAmp" class="tile-val font-mono-tech">245 A</div>
+                            </div>
+                            <div class="console-metric-tile">
+                                <div class="tile-label">冰水流量</div>
+                                <div id="valFlow" class="tile-val font-mono-tech">180 LPM</div>
+                            </div>
+                            <div class="console-metric-tile">
+                                <div class="tile-label">冷凝壓力</div>
+                                <div id="valPress" class="tile-val font-mono-tech">8.4 bar</div>
+                            </div>
+                        </div>
+
+                        <div class="console-main-footer">
+                            <span>專案架構：iFIX SCADA + Historian 歷史庫</span>
+                            <span>連動功能：異常自動觸發 GSM / LINE 告警</span>
+                        </div>
+                    </div>
                 </div>
-            </a>
-        </div>
+            </div>
+        </section>
+
+        <!-- 畫面優化前後對比 (Before / After) -->
+        <section class="page-section compare-section" id="compare">
+            <div class="section-title">
+                <span class="section-eyebrow">UI / UX REFACTORING</span>
+                <h2>畫面優化前後對比 (Before / After)</h2>
+                <p>導入高績效 HMI (High-Performance HMI) 設計原則，擺脫傳統刺眼雜亂的舊式畫面，讓操作員一眼定位異常</p>
+            </div>
+
+            <div class="compare-grid">
+                <!-- BEFORE -->
+                <div class="compare-card compare-before">
+                    <div class="compare-card-head">
+                        <span class="compare-badge badge-before">BEFORE：傳統舊式畫面</span>
+                        <span class="compare-caption">視覺疲勞・難以辨識重點</span>
+                    </div>
+                    <div class="legacy-hmi-frame">
+                        <div class="legacy-hmi-title">*** 冰水系統監控總畫面 V1.0 ***</div>
+                        <div class="legacy-hmi-grid">
+                            <div class="legacy-cell legacy-green">主機1: 運轉中!!<br>7.2度</div>
+                            <div class="legacy-cell legacy-red">主機2: 異常!!<br>9.1度</div>
+                            <div class="legacy-cell legacy-yellow">水泵A: 啟動<br>60Hz</div>
+                            <div class="legacy-cell legacy-cyan">水塔風扇: ON<br>電流18A</div>
+                        </div>
+                        <div class="legacy-hmi-note">問題：高彩度色塊過度堆疊，所有設備都在搶奪視覺焦點，長時間值班極易誤判。</div>
+                    </div>
+                </div>
+
+                <!-- AFTER -->
+                <div class="compare-card compare-after">
+                    <div class="compare-card-head">
+                        <span class="compare-badge badge-after">AFTER：高績效現代化 SCADA</span>
+                        <span class="compare-caption">層次清晰・異常一眼定位</span>
+                    </div>
+                    <div class="modern-hmi-frame">
+                        <div class="modern-hmi-head">
+                            <span class="modern-hmi-title">冰水機房監控總覽</span>
+                            <span class="font-mono-tech modern-hmi-sub">正常運轉採低彩度灰藍</span>
+                        </div>
+                        <div class="modern-hmi-grid">
+                            <div class="modern-cell">
+                                <div class="modern-cell-name">CH-01 主機</div>
+                                <div class="modern-cell-val font-mono-tech">RUN · 7.2°C</div>
+                            </div>
+                            <div class="modern-cell modern-cell-warn">
+                                <div class="modern-cell-name">CH-02 主機 (異常警示)</div>
+                                <div class="modern-cell-val font-mono-tech">WARN · 壓差過高</div>
+                            </div>
+                            <div class="modern-cell">
+                                <div class="modern-cell-name">CHP-01 水泵</div>
+                                <div class="modern-cell-val font-mono-tech">RUN · 60.0 Hz</div>
+                            </div>
+                            <div class="modern-cell">
+                                <div class="modern-cell-name">CT-01 水塔風扇</div>
+                                <div class="modern-cell-val font-mono-tech">RUN · 18.2 A</div>
+                            </div>
+                        </div>
+                        <div class="modern-hmi-note">僅將高對比警示色保留給「異常狀態」，大幅降低值班誤判率與操作員疲勞。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- iFIX 架構整合之 FMCS 系統展示區 -->
         <section class="arch-section" id="arch-section">
             <div class="section-title">
+                <span class="section-eyebrow">SYSTEM ARCHITECTURE</span>
                 <h2>iFIX 架構整合之 FMCS 廠務監控系統</h2>
-                <p>採用工業級高可靠度架構，整合現場控制器、SCADA 圖控伺服器、獨立資料庫電腦與多元告警機制</p>
+                <p>採用工業級高可靠度三層架構，整合現場控制器、SCADA 圖控伺服器、獨立資料庫電腦與多元告警機制</p>
             </div>
 
             <div class="arch-diagram-wrapper">
                 <div class="arch-tier">
-                    <div class="tier-label">管理與應用層 (警報 / 行動監控 / 報表)</div>
+                    <div class="tier-label">管理與應用層（警報 / 行動監控 / 報表）</div>
                     <div class="tier-nodes">
-                        <div class="arch-node">📱 GSM 簡訊 / 行動告警模組</div>
-                        <div class="arch-node">🖥️ iFIX Client 監控工作站</div>
-                        <div class="arch-node">📊 自動化報表與數據中心</div>
+                        <div class="arch-node arch-node-detail">
+                            <strong>📱 GSM 簡訊 / 行動告警模組</strong>
+                            <span>LINE / Email / 簡訊即時推播</span>
+                        </div>
+                        <div class="arch-node arch-node-detail">
+                            <strong>🖥️ iFIX Client 監控工作站</strong>
+                            <span>中控室戰情看板與 WebSpace</span>
+                        </div>
+                        <div class="arch-node arch-node-detail">
+                            <strong>📊 自動化報表與數據中心</strong>
+                            <span>排程稽核報表與 MES / ERP 串接</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="arch-arrow">▲ 區域網路 TCP/IP ‧ 資料分析與雙向派送 ▼</div>
+                <div class="arch-arrow font-mono-tech">▲ 區域網路 TCP/IP ‧ 資料分析與雙向派送 ▼</div>
 
                 <div class="arch-tier highlight-tier">
-                    <div class="tier-label">核心中樞層 (SCADA 圖控與資料庫電腦)</div>
+                    <div class="tier-label">核心中樞層（SCADA 圖控與資料庫電腦）</div>
                     <div class="tier-nodes">
                         <div class="arch-node core-node">
                             <strong>⚙️ GE iFIX SCADA 圖控伺服器</strong>
-                            <span>即時資料收集 / 視覺化畫面 / 設備參數上下傳</span>
+                            <span>即時資料收集 / 視覺化畫面 / 設備參數上下傳 / 預防保養計時</span>
                         </div>
                         <div class="arch-node db-node">
                             <strong>🗄️ 專用資料庫電腦 (Database PC)</strong>
-                            <span>SQL Server / Historian 歷史數據與警報儲存</span>
+                            <span>SQL Server / Historian 歷史數據與長期警報紀錄儲存</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="arch-arrow">▲ 工業通訊協定 (OPC UA / Modbus / BACnet / PLC I/O) ▼</div>
+                <div class="arch-arrow font-mono-tech">▲ 工業通訊協定（OPC UA / Modbus / BACnet / PLC I/O） ▼</div>
 
                 <div class="arch-tier">
-                    <div class="tier-label">現場設備層 (廠務系統與智慧建築設備整合)</div>
+                    <div class="tier-label">現場設備層（廠務系統與智慧建築設備整合）</div>
                     <div class="tier-nodes">
                         <div class="arch-node">❄️ 空調冰水與無塵室</div>
                         <div class="arch-node">⚡ 高低壓電力與智慧電錶</div>
@@ -161,23 +459,168 @@
             </div>
         </section>
 
+        <!-- 一人公司 / 獨立系統整合專家合作優勢 -->
+        <section class="page-section why-section" id="why-minen">
+            <div class="section-title">
+                <span class="section-eyebrow">WHY PARTNER WITH MINEN</span>
+                <h2>為什麼工程行、設備商與 SI 放心委外給 Minen？</h2>
+                <p>結合獨立專家的敏捷溝通效率與企業級交付標準，解決您缺圖控人力、趕工試車與後續維護的痛點</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">🎯</div>
+                    <h3>資深開發者直接對接</h3>
+                    <p>免去業務與窗口層層轉述造成的需求落差。從點位盤點、畫面規劃到現場試車皆由實際開發者親自對接，溝通精準、修改反應快速。</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <h3>靈活支援專案分包協作</h3>
+                    <p>熟悉機電工程行、空調水電商、OEM 設備商與 SI 整合商的合作節奏，無論是整案建置、舊版升級或緊急專案支援都能無縫配合。</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💡</div>
+                    <h3>透明務實的專案成本</h3>
+                    <p>沒有大型公司龐大的行政管銷費用，依據點位規模 (Tag Count) 與功能模組透明報價，讓您的每一分預算都投入在穩定的系統品質上。</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">📦</div>
+                    <h3>100% 透明交付不綁架</h3>
+                    <p>消除發包給一人公司的最大顧慮——結案完整交付點位對照表 (Tag List)、原始專案備份與系統還原手冊，讓業主完全掌握系統自主權。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 標準化服務流程與交付保證 -->
+        <section class="page-section process-section" id="process">
+            <div class="section-title">
+                <span class="section-eyebrow">WORKFLOW &amp; DELIVERABLES</span>
+                <h2>標準化服務流程與交付保證</h2>
+                <p>清楚界定軟硬體責任分界與完整交付文件，讓您發包安心、驗收順利、後續維運無憂</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-step font-mono-tech">01</div>
+                    <h3>需求盤點與報價</h3>
+                    <p>確認點位數 (Tag Count)、畫面數、通訊協定與軟硬體責任分界，快速提供透明且清楚的報價明細。</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-step font-mono-tech">02</div>
+                    <h3>架構與 UI 線框確認</h3>
+                    <p>先產出主畫面風格稿與操作邏輯，確認完全符合現場人員習慣與業主要求後，再進行批量畫面製作。</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-step font-mono-tech">03</div>
+                    <h3>離線開發與模擬測試</h3>
+                    <p>使用模擬器先行驗證警報觸發、參數上下傳與報表邏輯，將問題排除在出發前，大幅縮短現場試車工時。</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-step font-mono-tech">04</div>
+                    <h3>現場聯調與完整交付</h3>
+                    <p>系統上線穩定運轉後，完整交付「點位對照表 (Tag List)」與「系統操作及備份還原手冊」，順利完成驗收。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 專案諮詢與線上需求評估區塊 -->
+        <section class="page-section contact-section" id="contact">
+            <div class="contact-grid">
+                <!-- 左欄：直接聯絡、一鍵複製與 LINE QR Code -->
+                <div class="contact-direct">
+                    <span class="section-eyebrow">CONTACT US</span>
+                    <h2>討論您的 SCADA 專案需求</h2>
+                    <p class="contact-lead">
+                        無論您手邊已有完整的 PLC 點位表，或剛開始規劃廠務監控架構，都歡迎直接電話、Email 或加 LINE 傳送現場架構圖討論，我將儘速為您評估報價。
+                    </p>
+
+                    <div class="direct-copy-stack">
+                        <button type="button" class="copy-action-card" onclick="copyToClipboard('0905-534-922', '電話號碼')">
+                            <span class="copy-label">📞 電話：<strong>0905-534-922</strong></span>
+                            <span class="copy-pill">點擊複製</span>
+                        </button>
+                        <button type="button" class="copy-action-card" onclick="copyToClipboard('MinenSystem@gmail.com', 'Email')">
+                            <span class="copy-label">✉️ Email：<strong>MinenSystem@gmail.com</strong></span>
+                            <span class="copy-pill">點擊複製</span>
+                        </button>
+                    </div>
+
+                    <div class="line-contact-card">
+                        <img src="minen.png" alt="LINE 加好友條碼" class="line-contact-qr">
+                        <div class="line-contact-text">
+                            <div class="line-contact-title">掃描 QR Code 加 LINE 快速諮詢</div>
+                            <p>支援直接傳送現場設備照片、PLC 點位表 Excel 或語音說明，溝通評估最迅速。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右欄：線上專案需求評估表單 (串接 Formspree AJAX) -->
+                <form id="inquiryForm" class="inquiry-form-card" action="https://formspree.io/f/maejprjl" method="POST">
+                    <div class="form-card-header">
+                        <h3>線上專案需求評估表單</h3>
+                        <p>填寫基本專案輪廓，送出後系統將直接通知 Minen，無需另開郵件軟體，我會儘速與您聯繫評估</p>
+                    </div>
+
+                    <!-- Formspree 輔助欄位：動態信件主旨與防垃圾機器人 Honeypot -->
+                    <input type="hidden" name="_subject" id="formSubject" value="【Minen 官網詢價】SCADA 專案需求評估">
+                    <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="clientName">聯絡人 / 公司名稱 *</label>
+                            <input type="text" id="clientName" name="聯絡人與公司" required placeholder="例如：王先生 / 宏達機電">
+                        </div>
+                        <div class="form-group">
+                            <label for="clientContact">聯絡電話、Email 或 LINE ID *</label>
+                            <input type="text" id="clientContact" name="聯絡方式" required placeholder="方便聯繫的方式">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="moduleType">需求模組類型</label>
+                            <select id="moduleType" name="需求模組類型">
+                                <option>廠務與智慧建築監控 (FMCS)</option>
+                                <option>設備參數上傳與下載管理</option>
+                                <option>GSM 簡訊與行動告警系統</option>
+                                <option>設備預防保養管理 (PM)</option>
+                                <option>異質系統資料介接與自動化報表</option>
+                                <option>老舊 SCADA / iFIX 升級改造</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tagScale">預估點位數規模 (Tag Count)</label>
+                            <select id="tagScale" name="預估點位數規模">
+                                <option>尚未確定 / 需協助評估</option>
+                                <option>250 點以下（單機 / 小型機房）</option>
+                                <option>250 ~ 1,000 點（中型廠務）</option>
+                                <option>1,000 點以上（大型專案 / SI 分包）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectNote">需求簡述（PLC / SCADA 平台、預計上線時程）</label>
+                        <textarea id="projectNote" name="需求簡述" rows="3" placeholder="例如：既有 iFIX 系統需新增 300 個冰水機組點位，並串接 LINE 異常告警與 Excel 日報表。"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="btnSubmitInquiry" class="form-submit-btn">送出需求評估表單</button>
+                        <button type="button" id="btnCopyInquiry" class="form-copy-btn">複製需求摘要（貼到 LINE）</button>
+                    </div>
+
+                    <div id="formFeedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+
     </div><!-- .site-container 結束 -->
 
-    <!-- 頁尾聯絡資訊 (Footer 保持滿版背景，內部內容置中) -->
-    <footer>
-        <div class="footer-container">
-            <div class="contact-info-group">
-                <div class="contact-box" onclick="copyToClipboard('0905-534-922', '電話號碼')">
-                    📞 複製電話：0905-534-922
-                </div>
-                <div class="contact-box" onclick="copyToClipboard('MinenSystem@gmail.com', 'Email')">
-                    ✉️ 複製 Email：MinenSystem@gmail.com
-                </div>
-            </div>
-            <div class="line-qr-section">
-                <p>掃描 QR Code 加 LINE 諮詢</p>
-                <img src="minen.png" alt="LINE 加好友條碼" class="line-qr-img">
-            </div>
+    <!-- 精簡專業頁尾 -->
+    <footer class="site-footer">
+        <div class="footer-bottom-inner">
+            <span>© 2026 Minen | SCADA &amp; iFIX 系統整合專家. All rights reserved.</span>
+            <span class="font-mono-tech footer-domain">www.minensystem.tw</span>
         </div>
     </footer>
 
@@ -185,7 +628,7 @@
     <div id="toast">已複製到剪貼簿！</div>
 
     <!-- 右下方永遠浮動的「回到最上方」按鈕 -->
-    <button id="backToTop" onclick="scrollToTop()" title="回到網頁最上方">▲</button>
+    <button id="backToTop" onclick="scrollToTop()" title="回到網頁最上方" aria-label="回到網頁最上方">▲</button>
 
     <!-- 引入共用 JS -->
     <script src="script.js"></script>
